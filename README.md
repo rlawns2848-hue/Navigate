@@ -14,9 +14,8 @@
 | 구분        | 내용                                                                     |
 | ----------- | ------------------------------------------------------------------------ |
 | 팀·기간     | Hello_World 4인 · 2026.10.17 ~ 11.12 (4주)                                |
-| **내 담당** | **바다 격자 · 위험도 · 최소경로, 안전경로 찾기**                          |
+| **내 담당** | **바다 격자 · 위험도 · 최소경로 안전경로 찾기**                          |
 | 기술        | Java 17 · Spring Boot · MyBatis · MariaDB · Leaflet · Python(numpy)       |
-| 원본 저장소 | [`ung-Jin/Navigate`](https://github.com/ung-Jin/Navigate) 의 fork · [내 커밋](https://github.com/ung-Jin/Navigate/commits/dev?author=rlawns2848-hue) |
 | 작업일지    | [Notion](https://scratched-ceramic-15c.notion.site/40090bcc7b0780409d99e0e6757d8e30) |
 
 **바다를 격자로 나누고, 칸마다 위험도를 매긴 뒤, 그 위에서 경로를 찾습니다.** 거리만 보는 최소경로와 위험을 피해 가는 안전경로를 한 번에 구해 지도에 겹쳐 그립니다. 예보(오늘~모레)를 보고 출항 전에 계획을 세우는 도구입니다.
@@ -45,13 +44,13 @@
 <table>
 <thead><tr><th width="185">주제</th><th>판단</th><th width="150">코드</th></tr></thead>
 <tbody>
-<tr><td nowrap><b>직선이 바다인지 검사</b></td><td>일정 간격으로 짚지 않고 <b>직선이 지나는 칸을 하나씩 빠짐없이</b> 따라갑니다. 간격으로 짚으면 모서리를 스치는 0.3km 육지 통과를 놓칩니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L262"><code>AStar.java:262</code></a></td></tr>
+<tr><td nowrap><b>경로가 바다인지 검사</b></td><td>경로 위에 점을 찍어 보는 대신 <b>경로가 밟고 지나는 칸을 하나씩 전부</b> 확인합니다. 점 사이에 좁은 육지가 끼면 그냥 지나치기 때문입니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L262"><code>AStar.java:262</code></a></td></tr>
 <tr><td nowrap><b>대각선 이동</b></td><td>양옆 두 칸이 <b>모두 바다일 때만</b> 허용했습니다. 아니면 두 육지 사이를 비스듬히 뚫고 지나갑니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L126"><code>AStar.java:126</code></a></td></tr>
 <tr><td nowrap><b>항구 둘레 5km</b></td><td>위험 가중치를 거리에 비례해 줄였습니다. 항구 앞은 배가 몰려 위험도가 높은데 그대로 두면 항만을 빙 돌아 진입합니다. <b>경로를 고를 때만 적용되고 지도 위험도는 그대로입니다</b></td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L183"><code>AStar.java:183</code></a></td></tr>
 <tr><td nowrap><b>항구를 바다 칸으로</b></td><td>그냥 통과 가능한 칸이 아니라 <b>큰 바다에 이어진 칸</b>만 골랐습니다. 아니면 마산항처럼 2칸짜리로 끊긴 만 안쪽이 잡혀 경로를 못 찾습니다 (마산항은 큰 바다까지 7.1km)</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/SeaGrid.java#L266"><code>SeaGrid.java:266</code></a></td></tr>
 <tr><td nowrap><b>날씨 점수</b></td><td>파고 2m 와 4m 가 2배 위험한 게 아닙니다. <b>한계의 절반(2m)까지는 0점</b>, 거기서 운항 한계(4m)까지 비례해 올라가 1에서 멈춥니다. 풍속도 같은 방식(10 → 20m/s)입니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RiskMap.java#L233"><code>RiskMap.java:233</code></a></td></tr>
 <tr><td nowrap><b>안전경로 비용</b></td><td><code>거리 × (1 + α × 위험도)</code>, α = 3 으로 뒀습니다. 위험한 칸을 <b>막지 않고 비싸게</b> 만들어 A* 가 알아서 고르게 했습니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L49"><code>RouteService.java:49</code></a></td></tr>
-<tr><td nowrap><b>최소경로 캐시</b></td><td>거리만 보므로 <b>출항 시각과 무관합니다.</b> 한 번 찾아 두고 다시 써서, 시각을 바꿔 볼 때 응답 시간이 절반으로 줄었습니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L175"><code>RouteService.java:175</code></a></td></tr>
+<tr><td nowrap><b>최소경로 캐시 저장</b></td><td>거리만 보기 때문에 <b>출항 시각과 무관합니다.</b> 한 번 찾아 두고 재사용해서, 시각을 바꿔 볼 때 응답 시간이 절반으로 줄었습니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L175"><code>RouteService.java:175</code></a></td></tr>
 </tbody>
 </table>
 
