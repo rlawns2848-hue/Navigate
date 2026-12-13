@@ -24,11 +24,11 @@
 
 | 기능 | 하는 일 | 파일 |
 | --- | --- | --- |
-| **바다&nbsp;격자** | 해안선을 500m 칸으로 잘라 육지와 섬을 가려냅니다 | [`SeaGrid.java`](Navigate/src/main/java/com/green/Navigate/route/service/SeaGrid.java) |
-| **위험도&nbsp;조립** | 교통·사고위험 예보·기상으로 칸마다 점수를 계산합니다 | [`RiskMap.java`](Navigate/src/main/java/com/green/Navigate/route/service/RiskMap.java) |
-| **경로&nbsp;탐색** | A\* 로 길을 찾고, 계단 경로를 직선으로 만듭니다 | [`AStar.java`](Navigate/src/main/java/com/green/Navigate/route/service/AStar.java) |
-| **최소·안전&nbsp;경로** | α만 바꿔 두 번 돌리고, 결과를 캐시에 저장합니다 | [`RouteService.java`](Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java) |
-| **경로&nbsp;표시** | 지도에 최소경로와 안전경로를 그려 사이드바에서 비교합니다 | [`route.js`](Navigate/src/main/resources/static/js/route.js) |
+| **바다&nbsp;격자** | 해안선을 500m 칸으로 잘라 육지와 섬을 가려냅니다. | [`SeaGrid.java`](Navigate/src/main/java/com/green/Navigate/route/service/SeaGrid.java) |
+| **위험도&nbsp;조립** | 교통·사고위험 예보·기상으로 칸마다 점수를 계산합니다. | [`RiskMap.java`](Navigate/src/main/java/com/green/Navigate/route/service/RiskMap.java) |
+| **경로&nbsp;탐색** | A\* 로 길을 찾고, 계단 경로를 직선으로 만듭니다. | [`AStar.java`](Navigate/src/main/java/com/green/Navigate/route/service/AStar.java) |
+| **최소·안전&nbsp;경로** | α만 바꿔 두 번 돌리고, 결과를 캐시에 저장합니다. | [`RouteService.java`](Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java) |
+| **경로&nbsp;표시** | 지도에 최소경로와 안전경로를 그려 사이드바에서 비교합니다. | [`route.js`](Navigate/src/main/resources/static/js/route.js) |
 
 ## 프로젝트 화면
 
@@ -44,13 +44,13 @@
 <table>
 <thead><tr><th width="185">주제</th><th>판단</th><th width="150">코드</th></tr></thead>
 <tbody>
-<tr><td nowrap><b>경로가 바다인지 검사</b></td><td>경로 위에 점을 찍어 보는 대신 <b>경로가 밟고 지나는 칸을 하나씩 전부</b> 확인합니다. 점 사이에 좁은 육지가 끼면 그냥 지나치기 때문입니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L262"><code>AStar.java:262</code></a></td></tr>
-<tr><td nowrap><b>대각선 이동</b></td><td>양옆 두 칸이 <b>모두 바다일 때만</b> 허용했습니다. 아니면 두 육지 사이를 비스듬히 뚫고 지나갑니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L126"><code>AStar.java:126</code></a></td></tr>
-<tr><td nowrap><b>항구 둘레 5km</b></td><td>위험 가중치를 거리에 비례해 줄였습니다. 항구 앞은 배가 몰려 위험도가 높은데 그대로 두면 항만을 빙 돌아 진입합니다. <b>경로를 고를 때만 적용되고 지도 위험도는 그대로입니다</b></td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L183"><code>AStar.java:183</code></a></td></tr>
-<tr><td nowrap><b>항구를 바다 칸으로</b></td><td>그냥 통과 가능한 칸이 아니라 <b>큰 바다에 이어진 칸</b>만 골랐습니다. 아니면 마산항처럼 2칸짜리로 끊긴 만 안쪽이 잡혀 경로를 못 찾습니다 (마산항은 큰 바다까지 7.1km)</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/SeaGrid.java#L266"><code>SeaGrid.java:266</code></a></td></tr>
-<tr><td nowrap><b>날씨 점수</b></td><td>파고 2m 와 4m 가 2배 위험한 게 아닙니다. <b>한계의 절반(2m)까지는 0점</b>, 거기서 운항 한계(4m)까지 비례해 올라가 1에서 멈춥니다. 풍속도 같은 방식(10 → 20m/s)입니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RiskMap.java#L233"><code>RiskMap.java:233</code></a></td></tr>
-<tr><td nowrap><b>안전경로 비용</b></td><td><code>거리 × (1 + α × 위험도)</code>, α = 3 으로 뒀습니다. 위험한 칸을 <b>막지 않고 비싸게</b> 만들어 A* 가 알아서 고르게 했습니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L49"><code>RouteService.java:49</code></a></td></tr>
-<tr><td nowrap><b>최소경로 캐시 저장</b></td><td>거리만 보기 때문에 <b>출항 시각과 무관합니다.</b> 한 번 찾아 두고 재사용해서, 시각을 바꿔 볼 때 응답 시간이 절반으로 줄었습니다</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L175"><code>RouteService.java:175</code></a></td></tr>
+<tr><td nowrap><b>경로가 바다인지 검사</b></td><td>경로 위에 점을 찍어 보는 대신 <b>경로가 밟고 지나는 칸을 하나씩 전부</b> 확인합니다. 점 사이에 좁은 육지가 끼면 그냥 지나치기 때문입니다.</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L262"><code>AStar.java:262</code></a></td></tr>
+<tr><td nowrap><b>대각선 이동</b></td><td>양옆 두 칸이 <b>모두 바다일 때만</b> 허용했습니다.<br>그렇지 않으면 두 육지 사이를 비스듬히 뚫고 지나갑니다.</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L126"><code>AStar.java:126</code></a></td></tr>
+<tr><td nowrap><b>항구 둘레 5km</b></td><td>위험 가중치를 거리에 비례해 줄였습니다. 항구 앞은 배가 몰려 위험도가 높은데 그대로 두면 항만을 빙 돌아 진입합니다. <b>경로를 고를 때만 적용되고 지도 위험도는 그대로입니다.</b></td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/AStar.java#L183"><code>AStar.java:183</code></a></td></tr>
+<tr><td nowrap><b>항구를 바다 칸으로</b></td><td>그냥 통과 가능한 칸이 아니라 <b>큰 바다에 이어진 칸</b>만 골랐습니다. 아니면 마산항처럼 2칸짜리로 끊긴 만 안쪽이 잡혀 경로를 못 찾습니다 (마산항은 큰 바다까지 7.1km).</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/SeaGrid.java#L266"><code>SeaGrid.java:266</code></a></td></tr>
+<tr><td nowrap><b>날씨 점수</b></td><td>파고 2m 와 4m 가 2배 위험한 게 아닙니다. <b>한계의 절반(2m)까지는 0점</b>, 거기서 운항 한계(4m)까지 비례해 올라가 1에서 멈춥니다. 풍속도 같은 방식(10 → 20m/s)입니다.</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RiskMap.java#L233"><code>RiskMap.java:233</code></a></td></tr>
+<tr><td nowrap><b>안전경로 비용</b></td><td><code>거리 × (1 + α × 위험도)</code>, α = 3 으로 뒀습니다. 위험한 칸을 <b>막지 않고 비싸게</b> 만들어 A* 가 알아서 고르게 했습니다.</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L49"><code>RouteService.java:49</code></a></td></tr>
+<tr><td nowrap><b>최소경로 캐시 저장</b></td><td>거리만 보기 때문에 <b>출항 시각과 무관합니다.</b> 한 번 찾아 두고 재사용해서, 시각을 바꿔 볼 때 응답 시간이 절반으로 줄었습니다.</td><td nowrap><a href="Navigate/src/main/java/com/green/Navigate/route/service/RouteService.java#L175"><code>RouteService.java:175</code></a></td></tr>
 </tbody>
 </table>
 
@@ -93,7 +93,7 @@ A\* 는 칸 단위로 움직여서 결과가 계단 모양으로 나옵니다. �
 
 | 항목            | A\*                            | 다익스트라                 |
 | --------------- | ------------------------------ | -------------------------- |
-| 살펴본 범위      | 목적지 쪽으로 먼저 뻗습니다     | 사방으로 고르게 퍼집니다    |
+| 살펴본 범위      | 목적지 쪽으로 먼저 뻗습니다.    | 사방으로 고르게 퍼집니다.   |
 | 걸린 시간        | **0.82초**                     | 3.24초                     |
 
 ## 데이터를 다루는 방식
@@ -119,3 +119,4 @@ A\* 는 칸 단위로 움직여서 결과가 계단 모양으로 나옵니다. �
 1. **기준 하나로 통과했다고 끝이 아닙니다.** 2.5km 격자로는 육지 통과가 0건이었지만, 110m 해안선에 올려 놓고 다시 재니 3~16% 가 육지 위였습니다. 결과를 화면에 그려 눈으로 확인하는 과정이 필요했습니다.
 2. **정확도가 높다고 좋은 게 아니었습니다.** 정확도 77.3% 는 전부 무사고로 찍어도 나오는 점수였습니다.
 3. **기준이 없는 값도 근거를 만들 수 있습니다.** 가중치는 어디에도 기준이 없어 감으로 정했는데, 사고다발 26칸을 정답지로 삼아 11가지 조합을 채점해 골랐습니다. 가려내는 확률이 79.8% 에서 85.6% 로 올랐습니다.
+
