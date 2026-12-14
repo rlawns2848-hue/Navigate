@@ -17,7 +17,7 @@
 | **내 담당** | **바다 격자 · 위험도 · 최소경로 안전경로 찾기**                          |
 | 기술        | Java 17 · Spring Boot · MyBatis · MariaDB · Leaflet · Python(numpy)       |
 | 작업일지    | [Notion](https://scratched-ceramic-15c.notion.site/40090bcc7b0780409d99e0e6757d8e30) |
-| 시연 영상   | [YouTube](https://youtu.be/QcOkT0hcedY) |
+| 시연 영상   | [YouTube](https://youtu.be/RH9kIwRFdmo) |
 
 **바다를 격자로 나누고, 칸마다 위험도를 매긴 뒤, 그 위에서 경로를 찾습니다.** 거리만 보는 최소경로와 위험을 피해 가는 안전경로를 한 번에 구해 지도에 겹쳐 그립니다. 예보(오늘~모레)를 보고 출항 전에 계획을 세우는 도구입니다.
 
