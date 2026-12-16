@@ -1,6 +1,6 @@
 # 해상교통 안전경로 예측 시스템
 
-> 출발·도착 항구를 고르면 **거리만 보는 최소경로**와 **교통·사고위험·날씨를 반영한 안전경로**를 지도에 함께 그려 주는 출항 전 계획 도구
+> 출발·도착 항구를 고르면 **거리만 보는 최소경로**와 **교통·사고위험·날씨를 반영한 안전경로**를 지도에 함께 그려 주는 시스템
 
 ![Java](https://img.shields.io/badge/Java_17-437291?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
